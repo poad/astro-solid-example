@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [],
+  "jsPlugins": ["eslint-plugin-astro"],
+  "categories": {
+    "correctness": "off"
+  },
+  "env": {
+    "builtin": true
+  },
+  "ignorePatterns": [
+    "**/dist/",
+    "**/.astro/",
+    "**/node_modules/",
+    "**/npm-debug.log*",
+    "**/yarn-debug.log*",
+    "**/yarn-error.log*",
+    "**/pnpm-debug.log*",
+    "**/.env",
+    "**/.env.production",
+    "**/.DS_Store"
+  ],
+  "rules": {
+    "astro/missing-client-only-directive-value": "error",
+    "astro/no-conflict-set-directives": "error",
+    "astro/no-deprecated-astro-canonicalurl": "error",
+    "astro/no-deprecated-astro-fetchcontent": "error",
+    "astro/no-deprecated-astro-resolve": "error",
+    "astro/no-deprecated-getentrybyslug": "error",
+    "astro/no-exports-from-components": "error",
+    "astro/no-prerender-export-outside-pages": "error",
+    "astro/no-unused-define-vars-in-style": "error"
+  },
+  "overrides": [
+    {
+      "files": ["*.astro", "**/*.astro"],
+      "globals": {
+        "Fragment": "readonly"
+      },
+      "env": {
+        "astro": true,
+        "node": true
+      }
+    }
+  ]
+}

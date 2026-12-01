@@ -1,8 +1,8 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
 import { Counter } from "../../components/Counter.tsx";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="test" link={{ title: 'HOME', href: '/' }}>
+<BaseLayout title="test" link={{ title: "HOME", href: "/" }}>
   <Counter client:only={true} />
 </BaseLayout>

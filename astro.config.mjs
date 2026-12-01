@@ -1,21 +1,21 @@
-import { defineConfig } from 'astro/config';
-import path from 'node:path';
+import path from "node:path";
+import { defineConfig } from "astro/config";
 
-import tailwind from '@tailwindcss/vite';
 import solidJs from "@astrojs/solid-js";
+import tailwind from "@tailwindcss/vite";
 
 // Solid v2 で削除されたレガシーな `solid-js` サブパス。
 // Solid v1 時代のツールチェーン（vite-plugin-solid / @astrojs/solid-js-renderer）が
 // これらのサブパスを参照するため、Vite の解決・最適化対象から除外する。
 const LEGACY_SOLID_SUBPATHS = [
-  'solid-js/web',
-  'solid-js/store',
-  'solid-js/html',
-  'solid-js/h',
+  "solid-js/web",
+  "solid-js/store",
+  "solid-js/html",
+  "solid-js/h",
 ];
 
 function isLegacySolidSubpath(entry) {
-  return typeof entry === 'string' && LEGACY_SOLID_SUBPATHS.includes(entry);
+  return typeof entry === "string" && LEGACY_SOLID_SUBPATHS.includes(entry);
 }
 
 function cleanLegacyEntries(list) {
@@ -42,8 +42,8 @@ export default defineConfig({
   vite: {
     plugins: [
       {
-        name: 'solid-v2-config-cleanup',
-        enforce: 'pre',
+        name: "solid-v2-config-cleanup",
+        enforce: "pre",
         configResolved(config) {
           cleanResolve(config.resolve);
 
@@ -80,24 +80,22 @@ export default defineConfig({
       alias: [
         {
           find: /^@solidjs\/solid-js-renderer\/client(\.js)?$/,
-          replacement: path.resolve(
-            './src/solid-v2/renderer-client.ts',
-          ),
+          replacement: path.resolve("./src/solid-v2/renderer-client.ts"),
         },
         {
           find: /^@astrojs\/solid-js-renderer\/client(\.js)?$/,
-          replacement: path.resolve('./src/solid-v2/renderer-client.ts'),
+          replacement: path.resolve("./src/solid-v2/renderer-client.ts"),
         },
         {
           find: /^@solidjs\/solid-js-renderer\/server(\.js)?$/,
-          replacement: path.resolve('./src/solid-v2/renderer-server.ts'),
+          replacement: path.resolve("./src/solid-v2/renderer-server.ts"),
         },
         {
           find: /^@astrojs\/solid-js-renderer\/server(\.js)?$/,
-          replacement: path.resolve('./src/solid-v2/renderer-server.ts'),
+          replacement: path.resolve("./src/solid-v2/renderer-server.ts"),
         },
-        { find: /^solid-js\/web$/, replacement: '@solidjs/web' },
-        { find: /^solid-js\/store$/, replacement: 'solid-js' },
+        { find: /^solid-js\/web$/, replacement: "@solidjs/web" },
+        { find: /^solid-js\/store$/, replacement: "solid-js" },
       ],
     },
   },

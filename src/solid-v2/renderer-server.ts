@@ -1,10 +1,23 @@
-import { createStore, reconcile } from 'solid-js';
-import { createComponent, generateHydrationScript, NoHydration, renderToString, renderToStream as renderToStringAsync, ssr, Loading as Suspense } from '@solidjs/web';
+import {
+  createComponent,
+  generateHydrationScript,
+  NoHydration,
+  renderToString,
+  renderToStream as renderToStringAsync,
+  ssr,
+  Loading as Suspense,
+} from "@solidjs/web";
+import { createStore, reconcile } from "solid-js";
 
-const slotName = (str: string) => str.trim().replace(/[-_]([a-z])/g, (_: string, w: string) => w.toUpperCase());
+const slotName = (str: string) =>
+  str.trim().replace(/[-_]([a-z])/g, (_: string, w: string) => w.toUpperCase());
 
 const escapeSlotName = (str: string) =>
-  str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  str
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 
 interface CheckContext {
   result?: unknown;
@@ -16,22 +29,25 @@ async function check(
   props: Record<string, unknown>,
   children: unknown,
 ): Promise<boolean> {
-  if (typeof Component !== 'function') return false;
-  if ((Component as { name?: string }).name === 'QwikComponent') return false;
+  if (typeof Component !== "function") return false;
+  if ((Component as { name?: string }).name === "QwikComponent") return false;
   const componentStr = (Component as { toString(): string }).toString();
-  if (componentStr.includes('$$payload') || componentStr.includes('$$renderer')) return false;
+  if (componentStr.includes("$$payload") || componentStr.includes("$$renderer"))
+    return false;
   let html: unknown;
   try {
-    const result = await (renderToStaticMarkup as unknown as (
-      this: unknown,
-      Component: unknown,
-      props: Record<string, unknown>,
-      children: unknown,
-      metadata: { renderStrategy: string },
-    ) => Promise<{ html: string }>)(this, Component, props, children, { renderStrategy: 'sync' });
+    const result = await (
+      renderToStaticMarkup as unknown as (
+        this: unknown,
+        Component: unknown,
+        props: Record<string, unknown>,
+        children: unknown,
+        metadata: { renderStrategy: string },
+      ) => Promise<{ html: string }>
+    )(this, Component, props, children, { renderStrategy: "sync" });
     html = result.html;
   } catch {}
-  return typeof html === 'string';
+  return typeof html === "string";
 }
 
 async function renderToStaticMarkup(
@@ -39,24 +55,30 @@ async function renderToStaticMarkup(
   Component: unknown,
   props: Record<string, unknown>,
   slots: Record<string, unknown>,
-  metadata: { hydrate?: boolean; astroStaticSlot?: boolean; renderStrategy?: string },
+  metadata: {
+    hydrate?: boolean;
+    astroStaticSlot?: boolean;
+    renderStrategy?: string;
+  },
 ): Promise<{ attrs: Record<string, string>; html: string }> {
-  const renderId = metadata?.hydrate ? '' : '';
+  const renderId = metadata?.hydrate ? "" : "";
   const needsHydrate = metadata?.astroStaticSlot ? !!metadata.hydrate : true;
-  const tagName = needsHydrate ? 'astro-slot' : 'astro-static-slot';
-  const renderStrategy = metadata?.renderStrategy ?? 'async';
+  const tagName = needsHydrate ? "astro-slot" : "astro-static-slot";
+  const renderStrategy = metadata?.renderStrategy ?? "async";
   const renderFn = () => {
     const childSlots: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(slots)) {
       const name = slotName(key);
-      childSlots[name] = ssr(`<${tagName} name="${escapeSlotName(name)}">${value}</${tagName}>`);
+      childSlots[name] = ssr(
+        `<${tagName} name="${escapeSlotName(name)}">${value}</${tagName}>`,
+      );
     }
     const newProps: Record<string, unknown> = {
       ...props,
       ...childSlots,
       children: (slots as { children?: unknown }).children,
     };
-    if (renderStrategy === 'sync') {
+    if (renderStrategy === "sync") {
       return createComponent(Component, newProps);
     }
     if (needsHydrate) {
@@ -76,15 +98,18 @@ async function renderToStaticMarkup(
       },
     });
   };
-  const componentHtml = renderStrategy === 'async' ? await renderToStringAsync(renderFn, { renderId }) : renderToString(renderFn, { renderId });
+  const componentHtml =
+    renderStrategy === "async"
+      ? await renderToStringAsync(renderFn, { renderId })
+      : renderToString(renderFn, { renderId });
   return {
-    attrs: { 'data-solid-render-id': renderId },
+    attrs: { "data-solid-render-id": renderId },
     html: componentHtml,
   };
 }
 
 const renderer = {
-  name: '@astrojs/solid',
+  name: "@astrojs/solid",
   check,
   renderToStaticMarkup,
   supportsAstroStaticSlot: true,
@@ -92,5 +117,13 @@ const renderer = {
 };
 
 export default renderer;
-export { renderToStringAsync, createComponent, generateHydrationScript, NoHydration, renderToString, ssr, Suspense };
+export {
+  renderToStringAsync,
+  createComponent,
+  generateHydrationScript,
+  NoHydration,
+  renderToString,
+  ssr,
+  Suspense,
+};
 export { createStore, reconcile };
