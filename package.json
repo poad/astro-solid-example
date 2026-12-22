@@ -24,8 +24,8 @@
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "jiti": "^2.7.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "tailwindcss": "^4.3.5"
   },
   "devEngines": {
