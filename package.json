@@ -14,7 +14,7 @@
   "dependencies": {
     "@astrojs/solid-js": "^8.0.1",
     "@solidjs/web": "^2.0.6",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "solid-js": "^2.0.6",
     "solid-styled": "^1.1.0"
   },
@@ -24,8 +24,8 @@
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
     "jiti": "^2.7.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "tailwindcss": "^4.3.5"
   },
   "devEngines": {
