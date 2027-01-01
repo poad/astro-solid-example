@@ -17,14 +17,16 @@ minimumReleaseAgeExclude:
   - '@solidjs/signals@2.0.6'
   - '@solidjs/web@2.0.6'
   - solid-js@2.0.6
-  - minimatch@11.0.10
+  - minimatch@11.0.10 || 11.0.25
+  - '@isaacs/nonrecursive-glob-match@1.1.13'
 
 overrides:
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
   css-what@>=2.0.0 <8.1.0: ^8.1.0
   domutils@>=1.0.0 <=4.0.2: ^4.1.0
-  minimatch@>=11.0.6 <=11.0.9: ^11.0.10
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=11.0.0 <11.0.25: ^11.0.25
+  minimatch@>=11.0.6 <=11.0.9: ^11.0.25
+  minimatch@>=7.0.0 <11.0.1: ^11.0.25
   semver: '>=7'
   uuid: ^14.0.0
 
